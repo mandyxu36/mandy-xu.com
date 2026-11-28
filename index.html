@@ -92,8 +92,12 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 .side{position:sticky;top:24px;align-self:start}
 .gsub{font:italic 17px/1.4 var(--serif)}
 .ph.art.photo img{object-fit:cover}
-.grid.photos{columns:2 300px;column-gap:16px}
-.shot{display:block;width:100%;margin:0 0 16px;break-inside:avoid;cursor:zoom-in;overflow:hidden;border-radius:2px}
+.gtop{padding-top:8px}
+.ghead{text-align:center;margin:6px auto 36px;max-width:640px}
+.ghead h2{font:400 clamp(44px,6vw,64px)/1.05 var(--serif);margin:0 0 10px}
+.ghead p{color:var(--mute);margin:0}
+.grid.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;columns:auto}
+.shot{display:block;width:100%;margin:0;cursor:zoom-in;overflow:hidden;border-radius:2px}
 .shot img{display:block;width:100%;height:auto;transition:transform .7s var(--ease),opacity .4s}
 .shot:hover img{transform:scale(1.015)}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(250,247,241,.97);display:none;align-items:center;justify-content:center}
@@ -243,7 +247,10 @@ function gallery(w){
   } else {
     tiles=(w.img?`<div class="ph art" style="aspect-ratio:${w.ar}"><img src="${w.img}" alt="${w.t}, drawing by Mandy Xu"></div>`:'');
   }
-  return `<div class="gallery"><div class="grid${w.photos?' photos':''}">${tiles}</div>
+  if(w.photos) return `<div class="gtop"><a class="back" href="#make">← Make</a>
+    <header class="ghead"><h2>${w.t}</h2>${w.sub?`<p class="gsub">${w.sub}</p>`:''}${w.c?`<p>${w.c}</p>`:''}</header>
+    <div class="grid photos">${tiles}</div></div>`;
+  return `<div class="gallery"><div class="grid">${tiles}</div>
     <aside class="side"><a class="back" href="#make">← Make</a><h2 style="margin-top:18px">${w.t}</h2>
     ${w.sub?`<p class="gsub">${w.sub}</p>`:''}${w.c?`<p>${w.c}</p>`:''}</aside></div>`;
 }
