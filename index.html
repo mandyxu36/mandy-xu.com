@@ -69,7 +69,7 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 @media(max-width:760px){.home{min-height:auto}.drawing{position:static;width:100%;margin:36px 0 0}}
 
 /* make: floating canvas */
-.canvas{position:relative;aspect-ratio:1.55/1;max-width:1240px;margin:20px auto 0}
+.canvas{position:relative;aspect-ratio:1.12/1;max-width:1240px;margin:20px auto 0}
 .piece{position:absolute;display:block;text-decoration:none;transition:transform .55s var(--ease)}
 .piece .float{animation:bob var(--d,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
 .piece .ph{width:100%;aspect-ratio:var(--ar);rotate:var(--r,0deg);box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(60,45,30,.35);transition:box-shadow .55s var(--ease),rotate .55s var(--ease)}
@@ -94,12 +94,20 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 .gsub{font:italic 17px/1.4 var(--serif)}
 .ph.art.photo img{object-fit:cover}
 .gtop{padding-top:8px}
+.chap{display:flex;align-items:baseline;gap:12px;margin:34px 0 4px;font:italic 400 24px/1.2 var(--serif);border-bottom:1px solid var(--line);padding-bottom:8px}
+.chap:first-child{margin-top:0}
+.chap i{font:13px var(--sans);color:var(--mute);font-style:normal}
+.chap::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--grain),var(--pink);align-self:center}
 .ghead{text-align:center;margin:6px auto 36px;max-width:640px}
 .ghead h2{font:400 clamp(44px,6vw,64px)/1.05 var(--serif);margin:0 0 10px}
 .ghead p{color:var(--mute);margin:0}
-.grid.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;columns:auto}
+.grid.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.grid.photos.rows{display:flex;flex-direction:column}
+.grid.photos:not(.rows) .shot img{height:auto}
+.prow{display:flex;gap:12px}
+.prow .shot{flex:0.667 1 0;aspect-ratio:2/3;min-width:0}
 .shot{display:block;width:100%;margin:0;cursor:zoom-in;overflow:hidden;border-radius:2px}
-.shot img{display:block;width:100%;height:auto;transition:transform .7s var(--ease),opacity .4s}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),opacity .4s}
 .shot:hover img{transform:scale(1.015)}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(250,247,241,.97);display:none;align-items:center;justify-content:center}
 .lb.on{display:flex;animation:fade .35s var(--ease)}
@@ -107,6 +115,7 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 .lb button{position:absolute;min-width:44px;min-height:44px;font:400 26px/1 var(--serif);color:var(--ink)}
 .lb .x{top:14px;right:18px}.lb .pv{left:14px;top:50%;translate:0 -50%}.lb .nx{right:14px;top:50%;translate:0 -50%}
 .lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:italic 15px var(--serif);color:var(--mute)}
+@media(max-width:600px){.prow{flex-direction:column}.prow .shot{flex:none!important;width:100%}}
 @media(max-width:600px){.lb img{max-width:100vw;max-height:calc(100vh - 120px)}.lb .pv,.lb .nx{top:auto;bottom:6px;translate:none}}
 .side h2{font:400 40px/1.05 var(--serif);margin:0 0 12px}
 .side p{color:var(--mute);margin:0 0 20px}
@@ -225,8 +234,17 @@ const works=[
   {id:'cat-white',t:'White cat',c:'',x:5,y:8,w:26,ar:'462/609',r:'0deg',k:'free',d:'9s',dl:'-1s',n:1,img:'cat-white.svg'},
   {id:'remy',t:'My cat Remy',c:'A gallery of Remy.',x:70,y:6,w:23,ar:'505/821',r:'0deg',k:'free',d:'7.8s',dl:'-2.5s',n:1,img:'cat-tabby.svg'},
   {id:'china',t:'China',c:'',sub:'Shanghai & Xi’an · Ricoh <span class="keep">GR IIIx</span>',x:38,y:4,w:22,ar:'2/3',r:'1.5deg',k:'frame',d:'8.4s',dl:'-3.2s',n:7,img:'photos/china/r0003061.jpg',photo:true,
-   photos:['r0003061','r0003074','r0003077','r0003083','r0003093','r0003102','r0003110'].map(n=>'photos/china/'+n+'.jpg')}
+   photos:['r0003061','r0003074','r0003077','r0003083','r0003093','r0003102','r0003110'].map(n=>'photos/china/'+n+'.jpg')},
+  {id:'europe',t:'Europe',c:'',sub:'five weeks backpacking',x:46,y:50,w:21,ar:'2/3',r:'-2deg',k:'frame',d:'9.2s',dl:'-1.7s',n:20,img:'photos/europe/r0000656.jpg',photo:true,
+   chapters:[
+     {t:'london',p:['r0000320','r0000348','r0000382','r0000383']},
+     {t:'amsterdam',p:['r0000501','r0000509']},
+     {t:'paris',p:['r0000573','r0000584','r0000639','r0000656','r0000663']},
+     {t:'venice',p:['r0000686','r0000696','r0000713','r0000730','r0000773']},
+     {t:'sintra & lisbon',p:['r0001141','r0001279','r0001281','r0001334']}
+   ].map(c=>({t:c.t,p:c.p.map(n=>'photos/europe/'+n+'.jpg')}))}
 ];
+works.forEach(w=>{if(w.chapters)w.photos=w.chapters.flatMap(c=>c.p)});
 const posts=[
   {g:'Race reports',items:[{id:'tokyo',t:'Tokyo',s:'Tokyo Marathon race report'},{id:'cim',t:'CIM',s:'Race report'}]},
   {g:'Travel',items:[{id:'italy',t:'Italy cycling',s:'Cycling trip'},{id:'enchantments',t:'Enchantments',s:'Hike report'},{id:'china',t:'China',s:'Trip reflections'}]}
@@ -244,13 +262,18 @@ const ratios=['4/5','3/2','1/1','3/4','4/3','2/3'];
 function gallery(w){
   let tiles;
   if(w.photos){
-    tiles=w.photos.map((src,i)=>`<button class="shot" data-i="${i}" aria-label="Open photo ${i+1} of ${w.photos.length}"><img src="${src}" alt="${w.t}, photo ${i+1} by Mandy Xu" loading="lazy"></button>`).join('');
+    const shot=(src,i)=>`<button class="shot" data-i="${i}" aria-label="Open photo ${i+1} of ${w.photos.length}"><img src="${src}" alt="${w.t}, photo ${i+1} by Mandy Xu" loading="lazy" onload="const a=this.naturalWidth/this.naturalHeight;this.parentNode.style.flexGrow=a;this.parentNode.style.aspectRatio=a"></button>`;
+    // split n photos into full rows of 3 and 2 (never a lone photo)
+    const split=n=>{const r=[];while(n>0){if(n===4){r.push(2,2);break}if(n===2){r.push(2);break}if(n===1){r.push(1);break}r.push(3);n-=3}return r};
+    const rows=(list,start)=>{let k=0,out='';for(const c of split(list.length)){out+=`<div class="prow">${list.slice(k,k+c).map((src,j)=>shot(src,start+k+j)).join('')}</div>`;k+=c}return out};
+    if(w.chapters){let k=0;tiles=w.chapters.map(c=>{const h=`<h3 class="chap"><span>${c.t}</span><i>${c.p.length}</i></h3>`+rows(c.p,k);k+=c.p.length;return h}).join('');}
+    else tiles=w.photos.map(shot).join('');
   } else {
     tiles=(w.img?`<div class="ph art" style="aspect-ratio:${w.ar}"><img src="${w.img}" alt="${w.t}, drawing by Mandy Xu"></div>`:'');
   }
   if(w.photos) return `<div class="gtop"><a class="back" href="#make">← Make</a>
     <header class="ghead"><h2>${w.t}</h2>${w.sub?`<p class="gsub">${w.sub}</p>`:''}${w.c?`<p>${w.c}</p>`:''}</header>
-    <div class="grid photos">${tiles}</div></div>`;
+    <div class="grid photos${w.chapters?' rows':''}">${tiles}</div></div>`;
   return `<div class="gallery"><div class="grid">${tiles}</div>
     <aside class="side"><a class="back" href="#make">← Make</a><h2 style="margin-top:18px">${w.t}</h2>
     ${w.sub?`<p class="gsub">${w.sub}</p>`:''}${w.c?`<p>${w.c}</p>`:''}</aside></div>`;
