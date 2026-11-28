@@ -31,7 +31,7 @@ LAYOUT: nav top right, wide open space, Substack-style single column for writing
 ::selection{background:var(--pink);color:var(--pinkink)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);transition:background .4s;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{text-transform:lowercase;margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);transition:background .4s;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
@@ -46,6 +46,7 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 
 .view{display:none;max-width:1340px;margin:0 auto;padding:0 max(5vw,20px) 80px;animation:fade .6s var(--ease)}
 .view.on{display:block}
+.keep{text-transform:none}
 .dot{color:var(--pink)}
 @supports (-webkit-background-clip:text){.dot{background:var(--grain),var(--pink);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .ico{/* hand-drawn nav icons go here later: set display:inline-block and add an <img> */display:none;width:16px;height:16px;border:1px dashed var(--mute);border-radius:50%}
@@ -192,7 +193,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
   <section class="view home" id="v-home">
     <div>
       <h1>i’m mandy<span class="dot">!</span></h1>
-      <p class="blurb">canadian living in seattle<br>currently sleepmaxxing between jobs<br>excited about all things <a href="#people">people</a>, <a href="#write-tokyo">type II fun</a>, and <a href="#art">watercolors</a></p>
+      <p class="blurb">canadian living in seattle<br>currently sleepmaxxing between jobs<br>excited about all things <a href="#people">people</a>, <a href="#write-tokyo">type <span class="keep">II</span> fun</a>, and <a href="#art">watercolors</a></p>
     </div>
     <div class="drawing"><img src="home-drawing.svg" alt="Line drawing by Mandy Xu: a girl with her hand raised among swirling water and a turtle shell"></div>
   </section>
@@ -223,7 +224,7 @@ const SECTIONS={make:true,write:true,collect:false,about:true};
 const works=[
   {id:'cat-white',t:'White cat',c:'',x:5,y:8,w:26,ar:'462/609',r:'0deg',k:'free',d:'9s',dl:'-1s',n:1,img:'cat-white.svg'},
   {id:'remy',t:'My cat Remy',c:'A gallery of Remy.',x:70,y:6,w:23,ar:'505/821',r:'0deg',k:'free',d:'7.8s',dl:'-2.5s',n:1,img:'cat-tabby.svg'},
-  {id:'china',t:'China',c:'',sub:'Shanghai & Xi’an · Ricoh GR IIIx',x:38,y:4,w:22,ar:'2/3',r:'1.5deg',k:'frame',d:'8.4s',dl:'-3.2s',n:7,img:'photos/china/r0003061.jpg',photo:true,
+  {id:'china',t:'China',c:'',sub:'Shanghai & Xi’an · Ricoh <span class="keep">GR IIIx</span>',x:38,y:4,w:22,ar:'2/3',r:'1.5deg',k:'frame',d:'8.4s',dl:'-3.2s',n:7,img:'photos/china/r0003061.jpg',photo:true,
    photos:['r0003061','r0003074','r0003077','r0003083','r0003093','r0003102','r0003110'].map(n=>'photos/china/'+n+'.jpg')}
 ];
 const posts=[
