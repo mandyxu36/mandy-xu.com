@@ -64,6 +64,11 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 .home h1{font:400 clamp(44px,7vw,88px)/1.02 var(--serif);margin:0;letter-spacing:-.01em}
 .blurb{font-size:19px;color:var(--mute);max-width:60ch;line-height:1.65;margin:14px 0 0}
 .blurb2{margin-top:10px;font-size:17px}
+.trail{cursor:default;outline:none;white-space:nowrap}
+.trail .here{color:var(--ink);text-decoration:underline dotted var(--pink);text-decoration-thickness:2px;text-underline-offset:4px}
+.trail .tx{display:inline-block;vertical-align:bottom;max-width:0;overflow:hidden;opacity:0;white-space:pre;transition:max-width .7s var(--ease),opacity .4s var(--ease)}
+.trail:hover .tx,.trail:focus .tx{max-width:14em;opacity:1}
+.trail:hover .here,.trail:focus .here{text-decoration-color:transparent}
 .blurb a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px;transition:background-color .3s var(--ease)}
 .blurb a:hover{background:var(--grain),var(--pink);text-decoration-color:transparent;border-radius:3px}
 .drawing{position:absolute;right:calc(-1 * max(2vw,10px));top:2vh;width:min(660px,54vw)}
@@ -204,7 +209,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
   <section class="view home" id="v-home">
     <div>
       <h1>i’m mandy<span class="dot">!</span></h1>
-      <p class="blurb">canadian living in seattle<br>currently sleepmaxxing between jobs<br>excited about all things <a href="#people">people</a>, <a href="#write-tokyo">type <span class="keep">II</span> fun</a>, and <a href="#art">watercolors</a></p>
+      <p class="blurb">canadian living in <span class="trail" tabindex="0" aria-label="seattle (vancouver, toronto, seattle, nyc)"><span class="tx" aria-hidden="true">vancouver → toronto → </span><span class="here">seattle</span><span class="tx" aria-hidden="true"> → nyc</span></span><br>currently sleepmaxxing between jobs<br>excited about all things <a href="#people">people</a>, <a href="#write-tokyo">type <span class="keep">II</span> fun</a>, and <a href="#art">watercolors</a></p>
     </div>
     <div class="drawing"><img src="home-drawing.svg" alt="Line drawing by Mandy Xu: a girl with her hand raised among swirling water and a turtle shell"></div>
   </section>
