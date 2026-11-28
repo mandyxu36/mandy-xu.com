@@ -90,6 +90,19 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 .grid .ph{break-inside:avoid;margin-bottom:14px;width:100%}
 .grid .ph.art{max-height:78vh;max-width:560px}
 .side{position:sticky;top:24px;align-self:start}
+.gsub{font:italic 17px/1.4 var(--serif)}
+.ph.art.photo img{object-fit:cover}
+.grid.photos{columns:2 300px;column-gap:16px}
+.shot{display:block;width:100%;margin:0 0 16px;break-inside:avoid;cursor:zoom-in;overflow:hidden;border-radius:2px}
+.shot img{display:block;width:100%;height:auto;transition:transform .7s var(--ease),opacity .4s}
+.shot:hover img{transform:scale(1.015)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(250,247,241,.97);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex;animation:fade .35s var(--ease)}
+.lb img{max-width:calc(100vw - 140px);max-height:calc(100vh - 90px);box-shadow:0 20px 50px -25px rgba(40,30,20,.5)}
+.lb button{position:absolute;min-width:44px;min-height:44px;font:400 26px/1 var(--serif);color:var(--ink)}
+.lb .x{top:14px;right:18px}.lb .pv{left:14px;top:50%;translate:0 -50%}.lb .nx{right:14px;top:50%;translate:0 -50%}
+.lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:italic 15px var(--serif);color:var(--mute)}
+@media(max-width:600px){.lb img{max-width:100vw;max-height:calc(100vh - 120px)}.lb .pv,.lb .nx{top:auto;bottom:6px;translate:none}}
 .side h2{font:400 40px/1.05 var(--serif);margin:0 0 12px}
 .side p{color:var(--mute);margin:0 0 20px}
 .back{font:italic 17px var(--serif);text-decoration:none;color:var(--mute)}
@@ -193,6 +206,10 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
   <section class="view" id="v-people"><div class="stub"><div><h2>People</h2><p>Writing about people. Coming soon.</p><p style="margin-top:18px"><a class="back" href="#">← Home</a></p></div></div></section>
   <section class="view" id="v-about"><div class="stub"><div><h2>About</h2><p>Coming soon.</p></div></div></section>
 </main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous photo">←</button>
+  <img alt=""><button class="nx" aria-label="Next photo">→</button><div class="ct"></div>
+</div>
 
 
 <script>
@@ -200,8 +217,10 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
 // Turn a section on by flipping it to true; its nav link and page come back.
 const SECTIONS={make:true,write:true,collect:false,about:true};
 const works=[
-  {id:'cat-white',t:'White cat',c:'',x:14,y:6,w:28,ar:'462/609',r:'0deg',k:'free',d:'9s',dl:'-1s',n:1,img:'cat-white.svg'},
-  {id:'remy',t:'My cat Remy',c:'A gallery of Remy.',x:56,y:6,w:25,ar:'505/821',r:'0deg',k:'free',d:'7.8s',dl:'-2.5s',n:1,img:'cat-tabby.svg'}
+  {id:'cat-white',t:'White cat',c:'',x:5,y:8,w:26,ar:'462/609',r:'0deg',k:'free',d:'9s',dl:'-1s',n:1,img:'cat-white.svg'},
+  {id:'remy',t:'My cat Remy',c:'A gallery of Remy.',x:70,y:6,w:23,ar:'505/821',r:'0deg',k:'free',d:'7.8s',dl:'-2.5s',n:1,img:'cat-tabby.svg'},
+  {id:'china',t:'China',c:'',sub:'Shanghai & Xi’an · Ricoh GR IIIx',x:38,y:4,w:22,ar:'2/3',r:'1.5deg',k:'frame',d:'8.4s',dl:'-3.2s',n:7,img:'photos/china/r0003061.jpg',photo:true,
+   photos:['r0003061','r0003074','r0003077','r0003083','r0003093','r0003102','r0003110'].map(n=>'photos/china/'+n+'.jpg')}
 ];
 const posts=[
   {g:'Race reports',items:[{id:'tokyo',t:'Tokyo',s:'Tokyo Marathon race report'},{id:'cim',t:'CIM',s:'Race report'}]},
@@ -212,16 +231,21 @@ const ph=(label,style='')=>`<div class="ph" style="${style}"><span>${label}</spa
 
 document.getElementById('canvas').innerHTML=works.map(w=>`
   <a class="piece ${w.k}" href="#make-${w.id}" style="left:${w.x}%;top:${w.y}%;width:${w.w}%;--ar:${w.ar};--r:${w.r||'0deg'};--d:${w.d};--dl:${w.dl}">
-    <div class="float">${w.img?`<div class="ph art"><img src="${w.img}" alt="${w.t}, drawing by Mandy Xu"></div>`:ph(w.t)}</div>
+    <div class="float">${w.img?`<div class="ph art${w.photo?' photo':''}"><img src="${w.img}" alt="${w.t}${w.photo?', photograph':', drawing'} by Mandy Xu" loading="lazy"></div>`:ph(w.t)}</div>
     <div class="note pink" role="tooltip"><b>${w.t}</b>${w.c||''}</div>
   </a>`).join('');
 
 const ratios=['4/5','3/2','1/1','3/4','4/3','2/3'];
 function gallery(w){
-  const tiles=(w.img?`<div class="ph art" style="aspect-ratio:${w.ar}"><img src="${w.img}" alt="${w.t}, drawing by Mandy Xu"></div>`:'')+Array.from({length:w.img?w.n-1:w.n},(_,i)=>ph('Another piece from this series',`aspect-ratio:${ratios[i%ratios.length]}`)).join('');
-  return `<div class="gallery"><div class="grid">${tiles}</div>
+  let tiles;
+  if(w.photos){
+    tiles=w.photos.map((src,i)=>`<button class="shot" data-i="${i}" aria-label="Open photo ${i+1} of ${w.photos.length}"><img src="${src}" alt="${w.t}, photo ${i+1} by Mandy Xu" loading="lazy"></button>`).join('');
+  } else {
+    tiles=(w.img?`<div class="ph art" style="aspect-ratio:${w.ar}"><img src="${w.img}" alt="${w.t}, drawing by Mandy Xu"></div>`:'');
+  }
+  return `<div class="gallery"><div class="grid${w.photos?' photos':''}">${tiles}</div>
     <aside class="side"><a class="back" href="#make">← Make</a><h2 style="margin-top:18px">${w.t}</h2>
-    ${w.c?`<p>${w.c}</p>`:''}</aside></div>`;
+    ${w.sub?`<p class="gsub">${w.sub}</p>`:''}${w.c?`<p>${w.c}</p>`:''}</aside></div>`;
 }
 function article(p){
   const nav=posts.map(g=>`<h3>${g.g}</h3><ul>${g.items.map(i=>`<li><a href="#write-${i.id}"${i.id===p.id?' aria-current="page"':''}>${i.t}</a></li>`).join('')}</ul>`).join('');
@@ -256,6 +280,22 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 route();
+/* lightbox for photo series */
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCt=lb.querySelector('.ct');
+let lbList=[],lbI=0,lbAlt='';
+function lbShow(i){lbI=(i+lbList.length)%lbList.length;lbImg.src=lbList[lbI];lbImg.alt=lbAlt+', photo '+(lbI+1);lbCt.textContent=(lbI+1)+' / '+lbList.length}
+function lbOpen(list,i,alt){lbList=list;lbAlt=alt;lbShow(i);lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
+function lbClose(){lb.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('v-gallery').addEventListener('click',e=>{
+  const b=e.target.closest('.shot');if(!b)return;
+  const w=works.find(x=>'make-'+x.id===location.hash.slice(1));if(w&&w.photos)lbOpen(w.photos,+b.dataset.i,w.t);
+});
+lb.querySelector('.x').addEventListener('click',lbClose);
+lb.querySelector('.pv').addEventListener('click',()=>lbShow(lbI-1));
+lb.querySelector('.nx').addEventListener('click',()=>lbShow(lbI+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(lbI-1);if(e.key==='ArrowRight')lbShow(lbI+1)});
+window.addEventListener('hashchange',lbClose);
 
 /* Home drawing: bubbles and water drift like oil on water while hovered */
 const dw=document.querySelector('.drawing');
