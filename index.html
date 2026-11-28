@@ -89,7 +89,14 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 @keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
 .note{position:absolute;left:50%;top:calc(100% + 14px);translate:-50% 0;width:max-content;max-width:240px;border:0;border-radius:18px 18px 18px 4px;padding:9px 14px;font-size:14px;line-height:1.35;text-align:left;box-shadow:0 10px 24px -14px rgba(40,30,20,.35);opacity:0;transform:translateY(-4px);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none}
 .note b{display:block;font:500 16px/1.2 var(--serif)}
-.piece:hover .note,.piece:focus-visible .note{opacity:1;transform:none}
+.float{position:relative}
+.wrapbox{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform:scale(1.035);transition:opacity .4s var(--ease),transform .6s var(--ease);filter:drop-shadow(0 10px 14px rgba(60,45,30,.22)) drop-shadow(0 1px 1px rgba(60,45,30,.25))}
+.wrap{position:absolute;inset:0;display:grid;place-items:center;background-color:#f4ede2;background-image:url(paper.jpg);background-size:cover;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.wrap.frame{inset:-10px;border-radius:2px}
+.wrap span{font:italic 400 clamp(20px,2.4vw,32px)/1.1 var(--serif);color:var(--ink);text-align:center;padding:0 12%}
+.piece:hover .wrapbox,.piece:focus-visible .wrapbox{opacity:1;transform:none}
+@media(hover:none){.wrapbox{display:none}}
 .hint{font:italic 15px var(--serif);color:var(--mute);text-align:center;margin:8px 0 0}
 
 /* gallery */
@@ -273,8 +280,7 @@ const ph=(label,style='')=>`<div class="ph" style="${style}"><span>${label}</spa
 
 document.getElementById('canvas').innerHTML=works.map(w=>`
   <a class="piece ${w.k}" href="#make-${w.id}" style="left:${w.x}%;top:${w.y}%;width:${w.w}%;--ar:${w.ar};--r:${w.r||'0deg'};--d:${w.d};--dl:${w.dl}">
-    <div class="float">${w.img?`<div class="ph art${w.photo?' photo':''}"><img src="${w.img}" alt="${w.t}${w.photo?', photograph':', drawing'} by Mandy Xu" loading="lazy"></div>`:ph(w.t)}</div>
-    <div class="note pink" role="tooltip"><b>${w.t}</b>${w.c||''}</div>
+    <div class="float"><div class="wrapbox" aria-hidden="true"><div class="wrap${w.photo?' frame':''}" style="background-position:${(w.x*37)%100}% ${(w.y*53)%100}%;${w.photo?'':`-webkit-mask-image:url(masks/${w.img.replace('.svg','.png')});mask-image:url(masks/${w.img.replace('.svg','.png')});`}"><span>${w.t}</span></div></div>${w.img?`<div class="ph art${w.photo?' photo':''}"><img src="${w.img}" alt="${w.t}${w.photo?', photograph':', drawing'} by Mandy Xu" loading="lazy"></div>`:ph(w.t)}</div>
   </a>`).join('');
 
 const ratios=['4/5','3/2','1/1','3/4','4/3','2/3'];
