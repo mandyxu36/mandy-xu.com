@@ -253,7 +253,7 @@ const works=[
  const mk=(c,rows,dir)=>{c.rows=rows.map(r=>r.map(n=>({f:'photos/'+dir+'/'+n+'.jpg',w:1})));c.p=c.rows.flat().map(x=>x.f)};
  mk(ct.chapters[0],[['r0003102','r0003083'],['r0003110','r0003077'],['r0003093','r0003061','r0003074']],'china');
  mk(ct.chapters[1],[['r0002608','r0002618'],['r0002533'],['r0002658','r0002682'],['r0002652']],'taiwan');}
-works.push({id:'home',t:'home',c:'',sub:'a love letter to the pacific northwest',x:14,y:52,w:20,ar:'2/3',r:'2deg',k:'frame',d:'8.8s',dl:'-2.6s',n:8,img:'photos/home/r0002180.jpg',photo:true,
+works.push({id:'home',t:'home',c:'',sub:'a love letter to the pacific northwest',x:14,y:52,w:20,ar:'2/3',r:'2deg',k:'frame',d:'8.8s',dl:'-2.6s',n:8,img:'photos/home/r0000177.jpg',photo:true,
   chapters:[{t:'',p:['r0000105','r0002180','r0000096','r0000132','r0000216','r0002436','r0000177','r0002123'].map(n=>'photos/home/'+n+'.jpg'),rows:null}]});
 works.at(-1).chapters[0].rows=[[0,1],[2,3],[4,5],[6,7]].map(r=>r.map(i=>({f:works.at(-1).chapters[0].p[i],w:1})));
 works.forEach(w=>{if(w.chapters)w.photos=w.chapters.flatMap(c=>c.p)});
