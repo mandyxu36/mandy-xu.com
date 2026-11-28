@@ -292,7 +292,7 @@ function gallery(w){
     const shot=(cell,i)=>`<button class="shot" data-i="${i}" data-f="${cell.f}" data-w="${cell.w}" aria-label="Open photo ${i+1} of ${w.photos.length}"><img src="${cell.f}" alt="${w.t}, photo ${i+1} by Mandy Xu" loading="lazy" draggable="false" onload="this.parentNode.dataset.a=this.naturalWidth/this.naturalHeight;sizeShot(this.parentNode)"><span class="rz" aria-hidden="true"></span></button>`;
     let k=0;
     const rowsHtml=c=>rowsOf(c).map(r=>`<div class="prow">${r.map(cell=>shot(cell,k++)).join('')}</div>`).join('')+(EDITING?'<div class="prow newrow"></div>':'');
-    if(w.chapters){tiles=w.chapters.map((c,ci)=>`<section class="chsec" data-ci="${ci}">${c.t?'':'<!--'}<h3 class="chap"><span>${c.t}</span>${c.s?`<em class="csub">${c.s}</em>`:''}<i>${c.p.length}</i></h3>${c.t?'':'-->'}${rowsHtml(c)}</section>`).join('');}
+    if(w.chapters){tiles=w.chapters.map((c,ci)=>`<section class="chsec" data-ci="${ci}">${c.t?'':'<!--'}<h3 class="chap"><span>${c.t}</span>${c.s?`<em class="csub">${c.s}</em>`:''}</h3>${c.t?'':'-->'}${rowsHtml(c)}</section>`).join('');}
     else tiles=rowsHtml({p:w.photos});
   } else {
     tiles=(w.img?`<div class="ph art" style="aspect-ratio:${w.ar}"><img src="${w.img}" alt="${w.t}, drawing by Mandy Xu"></div>`:'');
