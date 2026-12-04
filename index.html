@@ -172,6 +172,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
 .ab-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .ab-hi h1{font:400 clamp(44px,6vw,72px)/1.02 var(--serif);margin:0;letter-spacing:-.01em}
 .ab-hi .blurb{margin-top:18px}
+.ab-lines p{margin:0 0 .7em}.ab-lines p:last-child{margin:0}
 .heads{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px;align-items:center}
 .heads li{cursor:default}
 .heads .hd{width:100%;height:auto;display:block;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
@@ -264,9 +265,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
   <section class="view" id="v-about"><div class="about">
   <div class="ab-top">
     <header class="ab-hi"><h1>hi, it’s mandy<span class="dot">.</span></h1>
-      <p class="blurb">i was born in xi’an, grew up in vancouver, and now live in seattle.<br>
-      i was previously at tesla, building financial products that powered cybertruck and powerwall sales<br>
-      past jobs include paper carrier for the vancouver sun, barista and avocado toast chef for four years, and etsy store owner :-)</p></header>
+      <div class="blurb ab-lines"><p>i was born in xi’an, grew up in vancouver, and now live in seattle.</p><p>i was previously at tesla, building financial products that powered cybertruck and powerwall sales</p><p>past jobs include paper carrier for the vancouver sun, barista and avocado toast chef for four years, and etsy store owner :-)</p></div></header>
     <ul class="heads" aria-label="doodles of me and some cats"><li style="--d:6.8s;--dl:-1s"><div class="float"><span class="wk"><img src="drawings/head-mandy.svg" alt="" class="hd"><img src="drawings/head-mandy-wink.svg" alt="" class="hd w"></span></div></li><li style="--d:7.9s;--dl:-3.2s"><div class="float"><img src="drawings/head-tabby.svg" alt="" class="hd"></div></li><li style="--d:7.2s;--dl:-2s"><div class="float"><img src="drawings/head-smile.svg" alt="" class="hd"></div></li><li style="--d:8.4s;--dl:-4.1s"><div class="float"><img src="drawings/head-fold.svg" alt="" class="hd"></div></li><li style="--d:6.5s;--dl:-0.6s"><div class="float"><img src="drawings/head-grump.svg" alt="" class="hd"></div></li><li style="--d:7.6s;--dl:-2.7s"><div class="float"><img src="drawings/head-oddeye.svg" alt="" class="hd"></div></li></ul>
   </div>
   <div class="ab-books">
@@ -275,7 +274,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
   </div>
   <section class="ab-obs"><h2>currently obsessed with:</h2><ol>
     <li>finding the perfect biang biang noodles outside of xi’an</li>
-    <li>running as a form of transportation: to coffee, then the grocery store, then a friend’s place, and finally home</li>
+    <li>running as a form of transportation: to coffee, to groceries, to a friend’s, and finally home!</li>
     <li>living in a city where #2 is possible!</li></ol></section>
 </div></section>
 </main>
