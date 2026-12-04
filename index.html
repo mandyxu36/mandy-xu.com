@@ -248,7 +248,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
   <section class="view home" id="v-home">
     <div>
       <h1>i’m mandy<span class="dot">!</span></h1>
-      <p class="blurb">canadian living in <span class="trail" tabindex="0" aria-label="seattle (vancouver, toronto, seattle, nyc)"><span class="tx" aria-hidden="true">vancouver → toronto → </span><span class="here">seattle</span><span class="tx" aria-hidden="true"> → nyc</span></span><br>currently sleepmaxxing between jobs<br>excited about all things <a href="#people">people</a>, <a href="#write-tokyo" data-needs="write">type <span class="keep">II</span> fun</a>, and <a href="#art">watercolors</a></p>
+      <p class="blurb">canadian living in <span class="trail" tabindex="0" aria-label="seattle (vancouver, toronto, seattle, nyc)"><span class="tx" aria-hidden="true">vancouver → toronto → </span><span class="here">seattle</span><span class="tx" aria-hidden="true"> → nyc</span></span><br>currently sleepmaxxing between jobs<br>excited about all things <a href="#people" data-needs="people">people</a>, <a href="#write-tokyo" data-needs="write">type <span class="keep">II</span> fun</a>, and <a href="#art" data-needs="art">watercolors</a></p>
     </div>
     <div class="drawing"><img src="home-drawing.svg" alt="Line drawing by Mandy Xu: a girl with her hand raised among swirling water and a turtle shell"></div>
   </section>
@@ -267,7 +267,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
   <section class="view" id="v-about"><div class="about">
   <div class="ab-top">
     <header class="ab-hi"><h1>hi, it’s mandy<span class="dot">.</span></h1>
-      <div class="blurb ab-lines"><p>i was born in xi’an, grew up in vancouver, and now live in seattle</p><p>i was previously at tesla, building financial products that powered cybertruck and powerwall sales</p><p>past jobs include paper girl for the vancouver sun, barista and avocado toast chef for four years, and etsy store owner :-)</p></div></header>
+      <div class="blurb ab-lines"><p>i was born in xi’an, grew up in vancouver, and now live in seattle</p><p>i love bringing delightful design to everything i build. most recently, that meant building the financial products behind cybertrucks, powerwalls, and more at tesla.</p><p>past jobs include paper girl for the vancouver sun, barista and avocado toast chef for four years, and etsy store owner :-)</p></div></header>
     <ul class="heads" aria-label="doodles of me and some cats"><li style="--d:6.8s;--dl:-1s"><div class="float"><span class="wk"><img src="drawings/head-mandy.svg" alt="" class="hd"><img src="drawings/head-mandy-wink.svg" alt="" class="hd w"></span></div></li><li style="--d:7.9s;--dl:-3.2s"><div class="float"><img src="drawings/head-tabby.svg" alt="" class="hd"></div></li><li style="--d:7.2s;--dl:-2s"><div class="float"><img src="drawings/head-smile.svg" alt="" class="hd"></div></li><li style="--d:8.4s;--dl:-4.1s"><div class="float"><img src="drawings/head-fold.svg" alt="" class="hd"></div></li><li style="--d:6.5s;--dl:-0.6s"><div class="float"><a href="https://www.instagram.com/kittenbully/" target="_blank" rel="noopener" aria-label="kittenbully on instagram" class="hdlink"><img src="drawings/head-grump.svg" alt="" class="hd"></a></div></li><li style="--d:7.6s;--dl:-2.7s"><div class="float"><img src="drawings/head-oddeye.svg" alt="" class="hd"></div></li></ul>
   </div>
   <div class="ab-books">
@@ -290,7 +290,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
 {
 // Turn a section on by flipping it to true; its nav link and page come back.
 // flip to true once there's content
-const SECTIONS={make:true,write:false,collect:false,about:true};
+const SECTIONS={make:true,write:false,collect:false,about:true,people:false,art:false};
 const works=[
   {id:'cat-white',t:'White cat',c:'',x:5,y:8,w:26,ar:'462/609',r:'0deg',k:'free',d:'9s',dl:'-1s',n:1,img:'cat-white.svg',open:false},
   {id:'remy',t:'My cat Remy',c:'A gallery of Remy.',x:70,y:6,w:23,ar:'505/821',r:'0deg',k:'free',d:'7.8s',dl:'-2.5s',n:1,img:'cat-tabby.svg',open:false},
@@ -384,7 +384,7 @@ function route(){
     document.getElementById('v-write').innerHTML=article(p);show('write','write');window.scrollTo(0,0);return;
   }
   if(['make','collect','about'].includes(h)&&SECTIONS[h]){show(h,h);return}
-  if(h==='art'||h==='people'){show(h,'');window.scrollTo(0,0);return}
+  if((h==='art'||h==='people')&&SECTIONS[h]){show(h,'');window.scrollTo(0,0);return}
   show('home','');
 }
 window.addEventListener('hashchange',route);
