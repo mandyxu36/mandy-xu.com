@@ -95,7 +95,7 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .wrap.frame{inset:-10px;border-radius:2px}
 .wrap span{font:italic 400 clamp(20px,2.4vw,32px)/1.1 var(--serif);color:var(--ink);text-align:center;padding:0 12%}
-.piece.static{cursor:default}
+.piece.static{cursor:default}.piece.static:hover{transform:none;z-index:auto}.piece.static:hover .ph{rotate:none;box-shadow:none}
 .piece:hover .wrapbox,.piece:focus-visible .wrapbox{opacity:1;transform:none}
 @media(hover:none){.wrapbox{display:none}}
 .hint{font:400 16px var(--serif);color:var(--mute);text-align:center;margin:8px 0 0}
