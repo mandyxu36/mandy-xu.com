@@ -300,12 +300,12 @@ const SECTIONS={make:true,write:false,collect:false,about:true,people:false,art:
 const works=[
   {id:'cat-white',t:'White cat',c:'',x:5,y:8,w:26,ar:'462/609',r:'0deg',k:'free',d:'9s',dl:'-1s',n:1,img:'cat-white.svg',open:false},
   {id:'remy',t:'My cat Remy',c:'A gallery of Remy.',x:70,y:6,w:23,ar:'505/821',r:'0deg',k:'free',d:'7.8s',dl:'-2.5s',n:1,img:'cat-tabby.svg',open:false},
-  {id:'china',t:'china & taiwan',c:'',sub:'',x:38,y:4,w:22,ar:'2/3',r:'1.5deg',k:'frame',d:'8.4s',dl:'-3.2s',n:7,img:'photos/china/r0003061.jpg',photo:true,
+  {id:'china',t:'journey east',c:'',sub:'xi’an, shanghai, taipei, and the stories in between',x:38,y:4,w:22,ar:'2/3',r:'1.5deg',k:'frame',d:'8.4s',dl:'-3.2s',n:7,img:'photos/china/r0003061.jpg',photo:true,
    chapters:[
      {t:'china',s:'returning home for the first time in eight years',p:['r0003093','r0003061','r0003074','r0003102','r0003083','r0003110','r0003077'].map(n=>'photos/china/'+n+'.jpg')},
      {t:'taiwan',s:'marathon recovery week',p:['r0002533','r0002682','r0002608','r0002618','r0002652','r0002658'].map(n=>'photos/taiwan/'+n+'.jpg')}
    ]},
-  {id:'europe',t:'Europe',c:'',sub:'five weeks backpacking',x:58,y:50,w:21,ar:'2/3',r:'-2deg',k:'frame',d:'9.2s',dl:'-1.7s',n:20,img:'photos/europe/r0000656.jpg',photo:true,
+  {id:'europe',t:'five weeks backpacking',c:'',sub:'life in an osprey bag!',x:58,y:50,w:21,ar:'2/3',r:'-2deg',k:'frame',d:'9.2s',dl:'-1.7s',n:20,img:'photos/europe/r0000656.jpg',photo:true,
    chapters:[
      {t:'london',p:['r0000320','r0000348','r0000383','r0000382']},
      {t:'amsterdam',p:['r0000501','r0000509']},
@@ -318,7 +318,7 @@ const works=[
  const mk=(c,rows,dir)=>{c.rows=rows.map(r=>r.map(n=>({f:'photos/'+dir+'/'+n+'.jpg',w:1})));c.p=c.rows.flat().map(x=>x.f)};
  mk(ct.chapters[0],[['r0003102','r0003083'],['r0003110','r0003077'],['r0003093','r0003061','r0003074']],'china');
  mk(ct.chapters[1],[['r0002608','r0002618'],['r0002533'],['r0002658','r0002682'],['r0002652']],'taiwan');}
-works.push({id:'home',t:'home',c:'',sub:'a love letter to the pacific northwest',x:14,y:52,w:20,ar:'2/3',r:'2deg',k:'frame',d:'8.8s',dl:'-2.6s',n:8,img:'photos/home/r0000177.jpg',photo:true,
+works.push({id:'home',t:'a love letter to the pnw',c:'',sub:'where i learned to love the rain',x:14,y:52,w:20,ar:'2/3',r:'2deg',k:'frame',d:'8.8s',dl:'-2.6s',n:8,img:'photos/home/r0000177.jpg',photo:true,
   chapters:[{t:'',p:['r0000105','r0002180','r0000096','r0000132','r0000216','r0002436','r0000177','r0002123'].map(n=>'photos/home/'+n+'.jpg'),rows:null}]});
 works.at(-1).chapters[0].rows=[[0,1],[2,3],[4,5],[6,7]].map(r=>r.map(i=>({f:works.at(-1).chapters[0].p[i],w:1})));
 works.forEach(w=>{if(w.chapters)w.photos=w.chapters.flatMap(c=>c.p)});
