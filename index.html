@@ -64,10 +64,10 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 .home h1{font:400 clamp(44px,7vw,88px)/1.02 var(--serif);margin:0;letter-spacing:-.01em}
 .blurb{font-size:19px;color:var(--text);max-width:60ch;line-height:1.65;margin:14px 0 0;text-wrap:pretty}
 .blurb p,.ab-obs li{text-wrap:pretty}
-.cx{margin-top:40px;display:flex;gap:30px;align-items:baseline}
-.cx a{font:400 19px var(--serif);color:var(--ink);text-decoration:none;transition:color .3s}
-.cx a span{color:var(--mute);font-size:15px;margin-left:4px;display:inline-block;transition:transform .35s var(--ease)}
-.cx a:hover span{transform:translate(2px,-2px);color:var(--ink)}
+.cx{margin:40px 0 0;font:400 19px var(--serif)}
+.cx .lbl{color:var(--mute)}.cx .dot2{color:var(--pink);margin:0 .25em}
+.cx a{color:var(--ink);text-decoration:underline dotted var(--pink);text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s}
+.cx a:hover{text-decoration-style:solid}
 .blurb2{margin-top:10px;font-size:17px}
 .trail{cursor:default;outline:none;white-space:nowrap}
 .trail .here{color:var(--ink);text-decoration:underline dotted var(--pink);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -254,7 +254,7 @@ blockquote{margin:40px 0;padding:26px 30px;border-radius:4px;font:italic 24px/1.
     <div>
       <h1>i’m mandy<span class="dot">!</span></h1>
       <p class="blurb">canadian living in <span class="trail" tabindex="0" aria-label="seattle (vancouver, toronto, seattle, nyc)"><span class="tx" aria-hidden="true">vancouver → toronto → </span><span class="here">seattle</span><span class="tx" aria-hidden="true"> → nyc</span></span><br>currently sleepmaxxing between jobs<br>excited about kitty cats, type <span class="keep">II</span> fun, and conversations that go deep into the night</p>
-      <div class="cx"><a href="https://www.linkedin.com/in/mandyx/" target="_blank" rel="noopener">linkedin<span aria-hidden="true">↗</span></a><a id="mail" href="#">email<span aria-hidden="true">↗</span></a></div>
+      <p class="cx"><span class="lbl">say hi on</span> <a href="https://www.linkedin.com/in/mandyx/" target="_blank" rel="noopener">linkedin</a> <span class="dot2">·</span> <span class="lbl">or by</span> <a id="mail" href="#">email</a></p>
     </div>
     <div class="drawing"><img src="home-drawing.svg" alt="Line drawing by Mandy Xu: a girl with her hand raised among swirling water and a turtle shell"></div>
   </section>
