@@ -318,7 +318,7 @@ const works=[
  const mk=(c,rows,dir)=>{c.rows=rows.map(r=>r.map(n=>({f:'photos/'+dir+'/'+n+'.jpg',w:1})));c.p=c.rows.flat().map(x=>x.f)};
  mk(ct.chapters[0],[['r0003102','r0003083'],['r0003110','r0003077'],['r0003093','r0003061','r0003074']],'china');
  mk(ct.chapters[1],[['r0002608','r0002618'],['r0002533'],['r0002658','r0002682'],['r0002652']],'taiwan');}
-works.push({id:'home',t:'a love letter to the pnw',c:'',sub:'where i learned to love the rain',x:14,y:52,w:20,ar:'2/3',r:'2deg',k:'frame',d:'8.8s',dl:'-2.6s',n:8,img:'photos/home/r0000177.jpg',photo:true,
+works.push({id:'home',t:'a love letter to the PNW',c:'',sub:'where i learned to love the rain',x:14,y:52,w:20,ar:'2/3',r:'2deg',k:'frame',d:'8.8s',dl:'-2.6s',n:8,img:'photos/home/r0000177.jpg',photo:true,
   chapters:[{t:'',p:['r0000105','r0002180','r0000096','r0000132','r0000216','r0002436','r0000177','r0002123'].map(n=>'photos/home/'+n+'.jpg'),rows:null}]});
 works.at(-1).chapters[0].rows=[[0,1],[2,3],[4,5],[6,7]].map(r=>r.map(i=>({f:works.at(-1).chapters[0].p[i],w:1})));
 works.forEach(w=>{if(w.chapters)w.photos=w.chapters.flatMap(c=>c.p)});
@@ -327,11 +327,13 @@ const posts=[
   {g:'Travel',items:[{id:'italy',t:'Italy cycling',s:'Cycling trip'},{id:'enchantments',t:'Enchantments',s:'Hike report'},{id:'china',t:'China',s:'Trip reflections'}]}
 ];
 const all=posts.flatMap(p=>p.items);
+// keep acronyms like PNW in capitals despite the site-wide lowercase
+const caps=t=>t.replace(/\b(PNW)\b/g,'<span class="keep">$1</span>');
 const ph=(label,style='')=>`<div class="ph" style="${style}"><span>${label}</span></div>`;
 
 document.getElementById('canvas').innerHTML=works.map(w=>`
   <${w.open===false?'div':'a'} class="piece ${w.k}${w.open===false?' static':''}"${w.open===false?'':` href="#make-${w.id}"`} style="left:${w.x}%;top:${w.y}%;width:${w.w}%;--ar:${w.ar};--r:${w.r||'0deg'};--d:${w.d};--dl:${w.dl}">
-    <div class="float">${w.open===false?'':`<div class="wrapbox" aria-hidden="true"><div class="wrap${w.photo?' frame':''}" style="background-position:${(w.x*37)%100}% ${(w.y*53)%100}%;${w.photo?'':`-webkit-mask-image:url(masks/${w.img.replace('.svg','.png')});mask-image:url(masks/${w.img.replace('.svg','.png')});`}"><span>${w.t}</span></div></div>`}${w.img?`<div class="ph art${w.photo?' photo':''}"><img src="${w.img}" alt="${w.t}${w.photo?', photograph':', drawing'} by Mandy Xu" loading="lazy"></div>`:ph(w.t)}</div>
+    <div class="float">${w.open===false?'':`<div class="wrapbox" aria-hidden="true"><div class="wrap${w.photo?' frame':''}" style="background-position:${(w.x*37)%100}% ${(w.y*53)%100}%;${w.photo?'':`-webkit-mask-image:url(masks/${w.img.replace('.svg','.png')});mask-image:url(masks/${w.img.replace('.svg','.png')});`}"><span>${caps(w.t)}</span></div></div>`}${w.img?`<div class="ph art${w.photo?' photo':''}"><img src="${w.img}" alt="${w.t}${w.photo?', photograph':', drawing'} by Mandy Xu" loading="lazy"></div>`:ph(w.t)}</div>
   </${w.open===false?'div':'a'}>`).join('');
 
 const ratios=['4/5','3/2','1/1','3/4','4/3','2/3'];
@@ -355,10 +357,10 @@ function gallery(w){
     tiles=(w.img?`<div class="ph art" style="aspect-ratio:${w.ar}"><img src="${w.img}" alt="${w.t}, drawing by Mandy Xu"></div>`:'');
   }
   if(w.photos) return `<div class="gtop"><a class="back" href="#make">← Make</a>
-    <header class="ghead"><h2>${w.t}</h2>${w.sub?`<p class="gsub">${w.sub}</p>`:''}${w.c?`<p>${w.c}</p>`:''}</header>
+    <header class="ghead"><h2>${caps(w.t)}</h2>${w.sub?`<p class="gsub">${w.sub}</p>`:''}${w.c?`<p>${w.c}</p>`:''}</header>
     <div class="grid photos">${tiles}</div></div>`;
   return `<div class="gallery"><div class="grid">${tiles}</div>
-    <aside class="side"><a class="back" href="#make">← Make</a><h2 style="margin-top:18px">${w.t}</h2>
+    <aside class="side"><a class="back" href="#make">← Make</a><h2 style="margin-top:18px">${caps(w.t)}</h2>
     ${w.sub?`<p class="gsub">${w.sub}</p>`:''}${w.c?`<p>${w.c}</p>`:''}</aside></div>`;
 }
 function article(p){
